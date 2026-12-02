@@ -1,0 +1,605 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-02T07:46:10+00:00",
+  "title": "Design System: Fresher Index",
+  "extensions": {
+    "colorMeta": {
+      "blue": {
+        "role": "primary",
+        "displayName": "Cerulean",
+        "canonical": "#0b6fa4",
+        "tonalRamp": [
+          "oklch(15% 0.116 241)",
+          "oklch(26% 0.116 241)",
+          "oklch(38% 0.116 241)",
+          "oklch(49% 0.116 241)",
+          "oklch(61% 0.116 241)",
+          "oklch(72% 0.116 241)",
+          "oklch(84% 0.116 241)",
+          "oklch(95% 0.116 241)"
+        ]
+      },
+      "blue-dark": {
+        "role": "primary",
+        "displayName": "Deep Cerulean",
+        "canonical": "#085680",
+        "tonalRamp": [
+          "oklch(15% 0.097 241)",
+          "oklch(26% 0.097 241)",
+          "oklch(38% 0.097 241)",
+          "oklch(49% 0.097 241)",
+          "oklch(61% 0.097 241)",
+          "oklch(72% 0.097 241)",
+          "oklch(84% 0.097 241)",
+          "oklch(95% 0.097 241)"
+        ]
+      },
+      "wash": {
+        "role": "primary",
+        "displayName": "Cerulean Wash",
+        "canonical": "#e6f1f7",
+        "tonalRamp": [
+          "oklch(15% 0.014 231)",
+          "oklch(26% 0.014 231)",
+          "oklch(38% 0.014 231)",
+          "oklch(49% 0.014 231)",
+          "oklch(61% 0.014 231)",
+          "oklch(72% 0.014 231)",
+          "oklch(84% 0.014 231)",
+          "oklch(95% 0.014 231)"
+        ]
+      },
+      "marigold": {
+        "role": "secondary",
+        "displayName": "Marigold",
+        "canonical": "#f4b740",
+        "tonalRamp": [
+          "oklch(15% 0.147 80)",
+          "oklch(26% 0.147 80)",
+          "oklch(38% 0.147 80)",
+          "oklch(49% 0.147 80)",
+          "oklch(61% 0.147 80)",
+          "oklch(72% 0.147 80)",
+          "oklch(84% 0.147 80)",
+          "oklch(95% 0.147 80)"
+        ]
+      },
+      "marigold-wash": {
+        "role": "secondary",
+        "displayName": "Marigold Wash",
+        "canonical": "#fef6e3",
+        "tonalRamp": [
+          "oklch(15% 0.026 88)",
+          "oklch(26% 0.026 88)",
+          "oklch(38% 0.026 88)",
+          "oklch(49% 0.026 88)",
+          "oklch(61% 0.026 88)",
+          "oklch(72% 0.026 88)",
+          "oklch(84% 0.026 88)",
+          "oklch(95% 0.026 88)"
+        ]
+      },
+      "marigold-line": {
+        "role": "secondary",
+        "displayName": "Marigold Edge",
+        "canonical": "#f0d28b",
+        "tonalRamp": [
+          "oklch(15% 0.096 88)",
+          "oklch(26% 0.096 88)",
+          "oklch(38% 0.096 88)",
+          "oklch(49% 0.096 88)",
+          "oklch(61% 0.096 88)",
+          "oklch(72% 0.096 88)",
+          "oklch(84% 0.096 88)",
+          "oklch(95% 0.096 88)"
+        ]
+      },
+      "petrol": {
+        "role": "neutral",
+        "displayName": "Petrol Ink",
+        "canonical": "#0b2b3a",
+        "tonalRamp": [
+          "oklch(15% 0.046 232)",
+          "oklch(26% 0.046 232)",
+          "oklch(38% 0.046 232)",
+          "oklch(49% 0.046 232)",
+          "oklch(61% 0.046 232)",
+          "oklch(72% 0.046 232)",
+          "oklch(84% 0.046 232)",
+          "oklch(95% 0.046 232)"
+        ]
+      },
+      "petrol-field": {
+        "role": "neutral",
+        "displayName": "Petrol Field",
+        "canonical": "#143a4c",
+        "tonalRamp": [
+          "oklch(15% 0.053 232)",
+          "oklch(26% 0.053 232)",
+          "oklch(38% 0.053 232)",
+          "oklch(49% 0.053 232)",
+          "oklch(61% 0.053 232)",
+          "oklch(72% 0.053 232)",
+          "oklch(84% 0.053 232)",
+          "oklch(95% 0.053 232)"
+        ]
+      },
+      "petrol-line": {
+        "role": "neutral",
+        "displayName": "Petrol Edge",
+        "canonical": "#6b8a99",
+        "tonalRamp": [
+          "oklch(15% 0.043 231)",
+          "oklch(26% 0.043 231)",
+          "oklch(38% 0.043 231)",
+          "oklch(49% 0.043 231)",
+          "oklch(61% 0.043 231)",
+          "oklch(72% 0.043 231)",
+          "oklch(84% 0.043 231)",
+          "oklch(95% 0.043 231)"
+        ]
+      },
+      "on-petrol": {
+        "role": "neutral",
+        "displayName": "Pale Petrol Text",
+        "canonical": "#bcd0da",
+        "tonalRamp": [
+          "oklch(15% 0.026 229)",
+          "oklch(26% 0.026 229)",
+          "oklch(38% 0.026 229)",
+          "oklch(49% 0.026 229)",
+          "oklch(61% 0.026 229)",
+          "oklch(72% 0.026 229)",
+          "oklch(84% 0.026 229)",
+          "oklch(95% 0.026 229)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#16242c",
+        "tonalRamp": [
+          "oklch(15% 0.024 234)",
+          "oklch(26% 0.024 234)",
+          "oklch(38% 0.024 234)",
+          "oklch(49% 0.024 234)",
+          "oklch(61% 0.024 234)",
+          "oklch(72% 0.024 234)",
+          "oklch(84% 0.024 234)",
+          "oklch(95% 0.024 234)"
+        ]
+      },
+      "soft": {
+        "role": "neutral",
+        "displayName": "Soft Slate",
+        "canonical": "#51626c",
+        "tonalRamp": [
+          "oklch(15% 0.026 234)",
+          "oklch(26% 0.026 234)",
+          "oklch(38% 0.026 234)",
+          "oklch(49% 0.026 234)",
+          "oklch(61% 0.026 234)",
+          "oklch(72% 0.026 234)",
+          "oklch(84% 0.026 234)",
+          "oklch(95% 0.026 234)"
+        ]
+      },
+      "ground": {
+        "role": "neutral",
+        "displayName": "White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.000 0)",
+          "oklch(26% 0.000 0)",
+          "oklch(38% 0.000 0)",
+          "oklch(49% 0.000 0)",
+          "oklch(61% 0.000 0)",
+          "oklch(72% 0.000 0)",
+          "oklch(84% 0.000 0)",
+          "oklch(95% 0.000 0)"
+        ]
+      },
+      "rail": {
+        "role": "neutral",
+        "displayName": "Cool Rail",
+        "canonical": "#f4f8fa",
+        "tonalRamp": [
+          "oklch(15% 0.005 229)",
+          "oklch(26% 0.005 229)",
+          "oklch(38% 0.005 229)",
+          "oklch(49% 0.005 229)",
+          "oklch(61% 0.005 229)",
+          "oklch(72% 0.005 229)",
+          "oklch(84% 0.005 229)",
+          "oklch(95% 0.005 229)"
+        ]
+      },
+      "rail-hover": {
+        "role": "neutral",
+        "displayName": "Cool Rail Hover",
+        "canonical": "#e7eff3",
+        "tonalRamp": [
+          "oklch(15% 0.010 229)",
+          "oklch(26% 0.010 229)",
+          "oklch(38% 0.010 229)",
+          "oklch(49% 0.010 229)",
+          "oklch(61% 0.010 229)",
+          "oklch(72% 0.010 229)",
+          "oklch(84% 0.010 229)",
+          "oklch(95% 0.010 229)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#dfe6ea",
+        "tonalRamp": [
+          "oklch(15% 0.009 232)",
+          "oklch(26% 0.009 232)",
+          "oklch(38% 0.009 232)",
+          "oklch(49% 0.009 232)",
+          "oklch(61% 0.009 232)",
+          "oklch(72% 0.009 232)",
+          "oklch(84% 0.009 232)",
+          "oklch(95% 0.009 232)"
+        ]
+      },
+      "head-line": {
+        "role": "neutral",
+        "displayName": "Heading Hairline",
+        "canonical": "#b3c1c9",
+        "tonalRamp": [
+          "oklch(15% 0.019 233)",
+          "oklch(26% 0.019 233)",
+          "oklch(38% 0.019 233)",
+          "oklch(49% 0.019 233)",
+          "oklch(61% 0.019 233)",
+          "oklch(72% 0.019 233)",
+          "oklch(84% 0.019 233)",
+          "oklch(95% 0.019 233)"
+        ]
+      },
+      "control-line": {
+        "role": "neutral",
+        "displayName": "Control Edge",
+        "canonical": "#7d8f99",
+        "tonalRamp": [
+          "oklch(15% 0.016 233)",
+          "oklch(26% 0.016 233)",
+          "oklch(38% 0.016 233)",
+          "oklch(49% 0.016 233)",
+          "oklch(61% 0.016 233)",
+          "oklch(72% 0.016 233)",
+          "oklch(84% 0.016 233)",
+          "oklch(95% 0.016 233)"
+        ]
+      },
+      "up": {
+        "role": "tertiary",
+        "displayName": "Rise Green",
+        "canonical": "#0c7048",
+        "tonalRamp": [
+          "oklch(15% 0.107 159)",
+          "oklch(26% 0.107 159)",
+          "oklch(38% 0.107 159)",
+          "oklch(49% 0.107 159)",
+          "oklch(61% 0.107 159)",
+          "oklch(72% 0.107 159)",
+          "oklch(84% 0.107 159)",
+          "oklch(95% 0.107 159)"
+        ]
+      },
+      "down": {
+        "role": "tertiary",
+        "displayName": "Fall Red",
+        "canonical": "#a83224",
+        "tonalRamp": [
+          "oklch(15% 0.156 30)",
+          "oklch(26% 0.156 30)",
+          "oklch(38% 0.156 30)",
+          "oklch(49% 0.156 30)",
+          "oklch(61% 0.156 30)",
+          "oklch(72% 0.156 30)",
+          "oklch(84% 0.156 30)",
+          "oklch(95% 0.156 30)"
+        ]
+      },
+      "map-1": {
+        "role": "primary",
+        "displayName": "Map Step 1",
+        "canonical": "#e3eff6",
+        "tonalRamp": [
+          "oklch(15% 0.016 233)",
+          "oklch(26% 0.016 233)",
+          "oklch(38% 0.016 233)",
+          "oklch(49% 0.016 233)",
+          "oklch(61% 0.016 233)",
+          "oklch(72% 0.016 233)",
+          "oklch(84% 0.016 233)",
+          "oklch(95% 0.016 233)"
+        ]
+      },
+      "map-2": {
+        "role": "primary",
+        "displayName": "Map Step 2",
+        "canonical": "#bbdaeb",
+        "tonalRamp": [
+          "oklch(15% 0.040 232)",
+          "oklch(26% 0.040 232)",
+          "oklch(38% 0.040 232)",
+          "oklch(49% 0.040 232)",
+          "oklch(61% 0.040 232)",
+          "oklch(72% 0.040 232)",
+          "oklch(84% 0.040 232)",
+          "oklch(95% 0.040 232)"
+        ]
+      },
+      "map-3": {
+        "role": "primary",
+        "displayName": "Map Step 3",
+        "canonical": "#7fb9d8",
+        "tonalRamp": [
+          "oklch(15% 0.075 232)",
+          "oklch(26% 0.075 232)",
+          "oklch(38% 0.075 232)",
+          "oklch(49% 0.075 232)",
+          "oklch(61% 0.075 232)",
+          "oklch(72% 0.075 232)",
+          "oklch(84% 0.075 232)",
+          "oklch(95% 0.075 232)"
+        ]
+      },
+      "map-4": {
+        "role": "primary",
+        "displayName": "Map Step 4",
+        "canonical": "#0b6fa4",
+        "tonalRamp": [
+          "oklch(15% 0.116 241)",
+          "oklch(26% 0.116 241)",
+          "oklch(38% 0.116 241)",
+          "oklch(49% 0.116 241)",
+          "oklch(61% 0.116 241)",
+          "oklch(72% 0.116 241)",
+          "oklch(84% 0.116 241)",
+          "oklch(95% 0.116 241)"
+        ]
+      },
+      "map-5": {
+        "role": "primary",
+        "displayName": "Map Step 5",
+        "canonical": "#07486b",
+        "tonalRamp": [
+          "oklch(15% 0.084 240)",
+          "oklch(26% 0.084 240)",
+          "oklch(38% 0.084 240)",
+          "oklch(49% 0.084 240)",
+          "oklch(61% 0.084 240)",
+          "oklch(72% 0.084 240)",
+          "oklch(84% 0.084 240)",
+          "oklch(95% 0.084 240)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "One page title per screen."
+      },
+      "detail-title": {
+        "displayName": "Detail title",
+        "purpose": "The open role or skill."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Section headings above tables and the map."
+      },
+      "subtitle": {
+        "displayName": "Subtitle",
+        "purpose": "Groups inside the detail pane, the rail heading and the method note."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "The sentence under the page title."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text."
+      },
+      "row-name": {
+        "displayName": "Row name",
+        "purpose": "The thing being ranked."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Right-aligned numbers in columns."
+      },
+      "note": {
+        "displayName": "Note",
+        "purpose": "Explanations beside data."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Column headings in sentence case."
+      }
+    },
+    "shadows": [
+      {
+        "name": "switch-thumb",
+        "value": "0 1px 2px rgb(11 43 58 / 0.18)",
+        "purpose": "Current option in the two-way switch only."
+      }
+    ],
+    "motion": [
+      {
+        "name": "control",
+        "value": "0.15s ease",
+        "purpose": "Colour, background and opacity changes on controls."
+      },
+      {
+        "name": "row",
+        "value": "0.12s ease",
+        "purpose": "Table row hover."
+      },
+      {
+        "name": "breathe",
+        "value": "1.4s ease-in-out infinite alternate",
+        "purpose": "Loading placeholders. All motion stops under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "narrow-desktop",
+        "value": "1240px"
+      },
+      {
+        "name": "stack-pairs",
+        "value": "1080px"
+      },
+      {
+        "name": "single-column",
+        "value": "960px"
+      },
+      {
+        "name": "phone",
+        "value": "600px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "Recovery action in empty and error states.",
+      "html": "<button class=\"ds-button\">Show all portals</button>",
+      "css": ".ds-button { padding: 8px 16px; border: 0; border-radius: 6px; background: var(--blue); color: #fff; font: 600 14px/20px var(--font), sans-serif; cursor: pointer; transition: background 0.15s; } .ds-button:hover { background: var(--blue-dark); } .ds-button:active { background: var(--petrol); } .ds-button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 3px; }"
+    },
+    {
+      "name": "Picker",
+      "kind": "input",
+      "refersTo": "picker",
+      "description": "Native select for filters on the white ground.",
+      "html": "<label class=\"ds-picker\"><span>Portal</span><select><option>All portals</option><option>Internshala</option></select></label>",
+      "css": ".ds-picker { display: inline-flex; align-items: center; gap: 8px; color: var(--soft); font-family: var(--font), system-ui, sans-serif; font-size: 14px; line-height: 20px; font-size: 13px; } .ds-picker select { appearance: none; height: 34px; max-width: 260px; padding: 0 32px 0 11px; border: 1px solid #7d8f99; border-radius: 6px; color: var(--ink); font: 550 14px/20px var(--font), sans-serif; cursor: pointer; background: #fff url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%2351626c' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1 1 4 4 4-4'/%3E%3C/svg%3E\") right 12px center no-repeat; } .ds-picker select:hover { border-color: #51626c; } .ds-picker select:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 3px; }"
+    },
+    {
+      "name": "Picker on Petrol",
+      "kind": "input",
+      "refersTo": "picker-on-dark",
+      "description": "Native select for the report week in the top bar.",
+      "html": "<label class=\"ds-picker-dark\"><span>Report</span><select><option>2 Dec 2026</option><option>25 Nov 2026</option></select></label>",
+      "css": ".ds-picker-dark { display: inline-flex; align-items: center; gap: 8px; color: #bcd0da; font-family: var(--font), system-ui, sans-serif; font-size: 14px; line-height: 20px; font-size: 13px; padding: 11px 16px; background: var(--petrol); } .ds-picker-dark select { appearance: none; height: 34px; max-width: 260px; padding: 0 32px 0 11px; border: 1px solid #6b8a99; border-radius: 6px; color: #fff; font: 550 14px/20px var(--font), sans-serif; cursor: pointer; background: #143a4c url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%23bcd0da' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1 1 4 4 4-4'/%3E%3C/svg%3E\") right 12px center no-repeat; } .ds-picker-dark select:hover { border-color: #bcd0da; } .ds-picker-dark select:focus-visible { outline: 2px solid var(--marigold); outline-offset: 2px; border-radius: 3px; } .ds-picker-dark option { color: var(--ink); background: #fff; }"
+    },
+    {
+      "name": "Top Bar",
+      "kind": "nav",
+      "refersTo": "top-bar",
+      "description": "Brand and section tabs; marigold underlines the current tab.",
+      "html": "<header class=\"ds-bar\"><a class=\"ds-brand\" href=\"#\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" aria-hidden=\"true\"><rect x=\"1\" y=\"2\" width=\"18\" height=\"4\" rx=\"1\" fill=\"#f4b740\"/><rect x=\"1\" y=\"8\" width=\"12\" height=\"4\" rx=\"1\" fill=\"#fff\"/><rect x=\"1\" y=\"14\" width=\"7\" height=\"4\" rx=\"1\" fill=\"#fff\"/></svg>Fresher Index</a><nav aria-label=\"Report sections\"><a href=\"#\" aria-current=\"page\">Overview</a><a href=\"#\">Roles</a><a href=\"#\">Skills</a></nav></header>",
+      "css": ".ds-bar { display: flex; align-items: stretch; gap: 36px; height: 56px; padding: 0 24px; background: var(--petrol); font-family: var(--font), system-ui, sans-serif; font-size: 14px; line-height: 20px; } .ds-bar a { text-decoration: none; } .ds-brand { display: flex; align-items: center; gap: 10px; color: #fff; font-size: 16px; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; } .ds-bar nav { display: flex; gap: 4px; } .ds-bar nav a { display: flex; align-items: center; padding: 3px 12px 0; border-bottom: 3px solid transparent; color: #bcd0da; font-weight: 550; transition: color 0.15s; } .ds-bar nav a:hover { color: #fff; } .ds-bar nav a[aria-current] { color: #fff; border-color: var(--marigold); } .ds-bar a:focus-visible { outline: 2px solid var(--marigold); outline-offset: 2px; border-radius: 3px; }"
+    },
+    {
+      "name": "Filter Rail",
+      "kind": "nav",
+      "refersTo": "rail-link",
+      "description": "Fields with company counts and bars scaled to the largest field.",
+      "html": "<nav class=\"ds-rail\" aria-label=\"Field\"><a href=\"#\" aria-current=\"true\"><span>Sales</span><span class=\"ds-num\">649</span><i style=\"width:100%\"></i></a><a href=\"#\"><span>Marketing and content</span><span class=\"ds-num\">206</span><i style=\"width:31.7%\"></i></a><a href=\"#\"><span>Operations and admin</span><span class=\"ds-num\">170</span><i style=\"width:26.2%\"></i></a></nav>",
+      "css": ".ds-rail { width: 248px; padding: 24px 12px; background: var(--rail); border-right: 1px solid var(--line); font-family: var(--font), system-ui, sans-serif; font-size: 14px; line-height: 20px; } .ds-rail a { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 8px; padding: 7px 12px 11px; border-radius: 6px; color: var(--ink); text-decoration: none; transition: background 0.15s; } .ds-rail a:hover { background: #e7eff3; } .ds-rail a[aria-current] { background: var(--marigold-wash); box-shadow: inset 0 0 0 1px #f0d28b; font-weight: 650; } .ds-rail a:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 3px; } .ds-num { color: var(--soft); font-weight: 400; font-variant-numeric: tabular-nums; } .ds-rail i { position: absolute; left: 12px; bottom: 6px; height: 2px; max-width: calc(100% - 24px); background: var(--blue); border-radius: 0 1px 1px 0; }"
+    },
+    {
+      "name": "Switch",
+      "kind": "nav",
+      "refersTo": "switch-current",
+      "description": "Two-way choice between kinds of list on one page.",
+      "html": "<nav class=\"ds-switch\" aria-label=\"Kind of skill\"><a href=\"#\" aria-current=\"true\">Job skills</a><a href=\"#\">Workplace and language</a></nav>",
+      "css": ".ds-switch { display: inline-flex; padding: 3px; border-radius: 8px; background: #e7eff3; font-family: var(--font), system-ui, sans-serif; font-size: 14px; line-height: 20px; } .ds-switch a { padding: 5px 14px; border-radius: 6px; color: var(--soft); font-weight: 550; text-decoration: none; } .ds-switch a:hover { color: var(--ink); } .ds-switch a[aria-current] { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgb(11 43 58 / 0.18); } .ds-switch a:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 3px; }"
+    },
+    {
+      "name": "Ranked Table",
+      "kind": "custom",
+      "refersTo": "table-row",
+      "description": "Whole-row links with a bar before the ranking figure; the second row is open.",
+      "html": "<table class=\"ds-table\"><thead><tr><th scope=\"col\">Role</th><th scope=\"col\">Companies</th><th scope=\"col\">Typical pay</th></tr></thead><tbody><tr><th scope=\"row\"><a href=\"#\">Business development executive</a><span>Sales</span></th><td><span class=\"ds-meter\"><span class=\"ds-track\"><i style=\"width:100%\"></i></span>313</span></td><td>₹2.5–4 LPA</td></tr><tr data-open><th scope=\"row\"><a href=\"#\">Sales executive</a><span>Sales</span></th><td><span class=\"ds-meter\"><span class=\"ds-track\"><i style=\"width:54.6%\"></i></span>171</span></td><td>₹2.5–4 LPA</td></tr><tr><th scope=\"row\"><a href=\"#\">Telecaller</a><span>Sales</span></th><td><span class=\"ds-meter\"><span class=\"ds-track\"><i style=\"width:29.1%\"></i></span>91</span></td><td>₹2–3.4 LPA</td></tr></tbody></table>",
+      "css": ".ds-table { width: 100%; border-collapse: collapse; color: var(--ink); font-family: var(--font), system-ui, sans-serif; font-size: 14px; line-height: 20px; font-variant-numeric: tabular-nums; }\n.ds-table tr > * { --rule: var(--line); padding: 9px 0 9px 16px; text-align: right; vertical-align: top; background: linear-gradient(var(--rule), var(--rule)) left bottom / 100% 1px no-repeat; }\n.ds-table tr > :first-child { padding-left: 10px; text-align: left; background-position: right bottom; background-size: calc(100% - 10px) 1px; }\n.ds-table tr > :last-child { padding-right: 10px; white-space: nowrap; background-size: calc(100% - 10px) 1px; }\n.ds-table thead th { --rule: #b3c1c9; padding-top: 0; padding-bottom: 8px; color: var(--soft); font-size: 13px; line-height: 18px; font-weight: 500; white-space: nowrap; }\n.ds-table tbody th { font-weight: 550; }\n.ds-table tbody th span { display: block; color: var(--soft); font-size: 13px; line-height: 18px; font-weight: 400; }\n.ds-table tbody tr { position: relative; transition: background 0.12s; }\n.ds-table tbody tr:hover { background: var(--rail); }\n.ds-table tbody tr[data-open] { background: var(--marigold-wash); }\n.ds-table a { color: var(--ink); text-decoration: none; }\n.ds-table a:hover { color: var(--blue-dark); }\n.ds-table a::after { content: \"\"; position: absolute; inset: 0; }\n.ds-table a:focus-visible { outline: none; }\n.ds-table a:focus-visible::after { outline: 2px solid var(--blue); outline-offset: -2px; border-radius: 3px; }\n.ds-meter { display: inline-grid; grid-template-columns: 96px minmax(34px, auto); align-items: center; gap: 10px; }\n.ds-track { display: flex; height: 8px; }\n.ds-track i { height: 100%; background: var(--blue); border-radius: 0 4px 4px 0; }"
+    },
+    {
+      "name": "Change Figure",
+      "kind": "custom",
+      "description": "Colour and triangle only when the change is statistically clear.",
+      "html": "<div class=\"ds-changes\"><span class=\"ds-up\"><svg width=\"9\" height=\"9\" viewBox=\"0 0 9 9\" aria-hidden=\"true\"><path d=\"M4.5 1 8 7.5H1z\" fill=\"currentColor\"/></svg>+1.1</span><span class=\"ds-down\"><svg width=\"9\" height=\"9\" viewBox=\"0 0 9 9\" aria-hidden=\"true\"><path d=\"M4.5 8 1 1.5h7z\" fill=\"currentColor\"/></svg>−1.4</span><span>−0.3</span><span>Too few</span></div>",
+      "css": ".ds-changes { display: flex; gap: 24px; color: var(--soft); font-family: var(--font), system-ui, sans-serif; font-size: 14px; line-height: 20px; font-variant-numeric: tabular-nums; } .ds-changes span { display: inline-flex; align-items: center; gap: 5px; } .ds-changes .ds-up { color: var(--up); } .ds-changes .ds-down { color: var(--down); }"
+    },
+    {
+      "name": "Skill Map",
+      "kind": "custom",
+      "refersTo": "map-cell",
+      "description": "Role by skill grid in five fixed shades with printed figures.",
+      "html": "<table class=\"ds-map\"><thead><tr><th scope=\"col\">Role</th><th scope=\"col\">Excel</th><th scope=\"col\">Microsoft Office</th><th scope=\"col\">Word</th><th scope=\"col\">Video editing</th></tr></thead><tbody><tr><th scope=\"row\">Video editor</th><td data-step=\"0\"></td><td data-step=\"0\"></td><td data-step=\"0\"></td><td data-step=\"5\">98%</td></tr><tr><th scope=\"row\">HR executive</th><td data-step=\"3\">42%</td><td data-step=\"3\">40%</td><td data-step=\"2\">31%</td><td data-step=\"0\"></td></tr><tr><th scope=\"row\">Accountant</th><td data-step=\"4\">63%</td><td data-step=\"3\">46%</td><td data-step=\"1\">8.6%</td><td data-step=\"0\"></td></tr></tbody></table>",
+      "css": ".ds-map { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 2px; color: var(--ink); font-family: var(--font), system-ui, sans-serif; font-size: 14px; line-height: 20px; font-variant-numeric: tabular-nums; } .ds-map thead th { padding: 0 1px 8px; font-size: 12.5px; line-height: 16px; font-weight: 550; vertical-align: bottom; } .ds-map tr > :first-child { width: 118px; text-align: left; font-weight: 550; } .ds-map thead th:first-child { color: var(--soft); font-weight: 500; } .ds-map td { height: 44px; padding: 0; border-radius: 3px; text-align: center; vertical-align: middle; background: var(--rail); } .ds-map [data-step='1'] { background: #e3eff6; } .ds-map [data-step='2'] { background: #bbdaeb; } .ds-map [data-step='3'] { background: #7fb9d8; } .ds-map [data-step='4'] { background: var(--blue); color: #fff; } .ds-map [data-step='5'] { background: #07486b; color: #fff; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Weekly Ledger",
+    "overview": "Fresher Index is a working dashboard played straight. Its neighbour is the Stripe Dashboard: a dark top bar, a filter rail, ranked tables, and a detail pane beside the list. Convention is the commitment, so nothing on screen has to be learned before it can be used.\n\nThe ground is white and stays white. Structure comes from alignment and hairlines, not containers. Petrol ink holds the shell, one cerulean does all data and action work, and marigold says only \"you are here\". The density suits an office desk, and the phone layout keeps the figures while dropping the decoration around them.\n\nThe signature is the skill map, a role by skill grid shaded in fixed steps. A skill that serves many roles reads as a dark column. Figures are always printed next to or inside the shape that represents them.",
+    "keyCharacteristics": [
+      "White ground, hairlines, no cards",
+      "One data colour, one selection colour",
+      "One typeface, with tabular figures in columns",
+      "Whole rows are the primary action",
+      "Small samples and missing data are stated in words"
+    ],
+    "rules": [
+      {
+        "name": "The Marigold Is Place Rule",
+        "body": "Marigold marks the current tab and the selected field, row or rare-list link. The brand mark and the focus ring on petrol are the only other uses. It never carries data, warnings or actions.",
+        "section": "colors"
+      },
+      {
+        "name": "The Clear Change Rule",
+        "body": "A change is green or red only when it is statistically clear, and then it also carries a triangle and a sign. Every other change is grey, with no triangle.",
+        "section": "colors"
+      },
+      {
+        "name": "The Fixed Shade Rule",
+        "body": "Map shading uses the five steps, never a continuous ramp or an opacity, so every printed figure stays readable on its shade.",
+        "section": "colors"
+      },
+      {
+        "name": "The Column Figures Rule",
+        "body": "Numbers that can be compared vertically are right-aligned and tabular, and their heading aligns right with them.",
+        "section": "typography"
+      },
+      {
+        "name": "The Count First Rule",
+        "body": "Where a count and its percentage appear together, the count comes first in ink and the percentage follows in soft slate.",
+        "section": "typography"
+      },
+      {
+        "name": "The Text Edge Rule",
+        "body": "Rules stop at the text edge, in line with headings and notes. Hover and selected washes hang 10px outside it.",
+        "section": "layout"
+      },
+      {
+        "name": "The Hairline Rule",
+        "body": "Group content with alignment, space and a 1px line. Content does not go in bordered or shadowed cards.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do open a data page with ranked tables or the list itself, and make each row the way in.",
+      "Do print the figure beside every bar and inside every shaded map cell.",
+      "Do show missing data in words, such as \"Not listed\" or \"Too few\", in soft slate.",
+      "Do put the explanation of a measure next to the data it explains.",
+      "Do keep rules at the text edge and let hover and selected washes hang 10px outside it.",
+      "Do drop bars before figures when space runs out."
+    ],
+    "donts": [
+      "Don't use marigold for data, warnings or buttons.",
+      "Don't colour a change that is within normal week-to-week variation.",
+      "Don't add KPI card rows, chart walls, or cards around tables.",
+      "Don't shade the map with a continuous ramp or opacity.",
+      "Don't add a second data hue; use the cerulean range.",
+      "Don't replace native selects with custom menus."
+    ]
+  }
+}
