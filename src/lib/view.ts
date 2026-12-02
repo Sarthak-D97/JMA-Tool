@@ -1,7 +1,7 @@
 import { cacheLife, cacheTag } from "next/cache";
 import { analyse } from "./analyse.ts";
 import { listDates, loadReport, previousDate } from "./store.ts";
-import { FIELDS } from "./taxonomy.ts";
+import { FIELDS, GROUPS } from "./taxonomy.ts";
 
 export type Params = Partial<Record<"week" | "field" | "portal" | "role" | "skill" | "kind" | "sort", string>>;
 export type SearchParams = Promise<Record<string, string | string[] | undefined>>;
@@ -33,12 +33,17 @@ export async function readView(searchParams: SearchParams) {
   const before = previousDate(weeks, date);
   const base = await week(date, before);
   if (!base) return null;
-  const field = FIELDS.find((f) => f === params.field);
+  const single = FIELDS.find((f) => f === params.field);
+  const field = single ?? GROUPS.find((g) => g === params.field);
   const portal = base.analysis.portals.find((p) => p.name === params.portal)?.name;
   const shown = field || portal ? await week(date, before, field, portal) : base;
-  return { params: { ...params, week: date === weeks[0] ? undefined : date, field, portal }, weeks, date, field, portal, ...base, analysis: shown!.analysis };
+  return { params: { ...params, week: date === weeks[0] ? undefined : date, field, portal }, weeks, date, before, field, mixed: !single, portal, ...base, analysis: shown!.analysis };
 }
 export type View = NonNullable<Awaited<ReturnType<typeof readView>>>;
+
+// Tech and non-tech, each ranked on its own.
+export const byGroup = (view: View) =>
+  Promise.all(view.analysis.groups.map(async ({ name }) => ({ name, analysis: (await week(view.date, view.before, name, view.portal))!.analysis })));
 
 export function href(path: string, params: Params, change: Params = {}): string {
   const query = new URLSearchParams(Object.entries({ ...params, ...change }).filter((e): e is [string, string] => Boolean(e[1]))).toString();

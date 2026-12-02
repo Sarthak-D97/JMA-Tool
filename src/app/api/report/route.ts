@@ -3,6 +3,7 @@ import { analyse } from "@/lib/analyse.ts";
 import { collect } from "@/lib/collect.ts";
 import { reportEmail, sendMail } from "@/lib/email.ts";
 import { listDates, loadReport, previousDate, saveReport } from "@/lib/store.ts";
+import { GROUPS } from "@/lib/taxonomy.ts";
 
 export const maxDuration = 300;
 
@@ -23,8 +24,10 @@ export async function GET(request: Request) {
       revalidateTag("reports", { expire: 0 });
     }
     const before = previousDate(await listDates(), report.date);
-    const analysis = analyse(report, before ? await loadReport(before) : null);
-    await sendMail(reportEmail(analysis, report.date, report.sources, site));
+    const previous = before ? await loadReport(before) : null;
+    const analysis = analyse(report, previous);
+    const groups = GROUPS.map((name) => ({ name, analysis: analyse(report, previous, { field: name }) }));
+    await sendMail(reportEmail(analysis, groups, report.date, report.sources, site));
     return Response.json({ date: report.date, openings: analysis.listings, companies: analysis.companies, sources: report.sources, emailed: true });
   } catch (e) {
     const reason = e instanceof Error ? e.message : String(e);

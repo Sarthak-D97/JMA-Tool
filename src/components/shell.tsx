@@ -19,9 +19,13 @@ export function Shell({ path, view, title, children }: { path: Path; view: View;
   // A picked role or skill belongs to the old filter, so changing a filter drops it.
   const filter = { ...params, role: undefined, skill: undefined };
   const keep = { week: params.week, field, portal };
-  const fields = [{ label: "All fields", href: href(path, filter, { field: undefined }) }, ...a.fields.map((f) => ({ label: `${f.name} (${number(f.companies)})`, href: href(path, filter, { field: f.name }) }))];
+  const to = (name?: string) => href(path, filter, { field: name });
+  const fields = [{ label: "All fields", href: to() }, ...a.groups.flatMap((g) => [
+    { label: `${g.name} (${number(g.companies)})`, href: to(g.name) },
+    ...g.fields.map((f) => ({ label: `\u2003${f.name} (${number(f.companies)})`, href: to(f.name) })),
+  ])];
   const portals = [{ label: "All portals", href: href(path, filter, { portal: undefined }) }, ...a.portals.map((p) => ({ label: `${p.name} (${number(p.listings)})`, href: href(path, filter, { portal: p.name }) }))];
-  const most = Math.max(1, ...a.fields.map((f) => f.companies));
+  const most = Math.max(1, ...a.groups.flatMap((g) => g.fields.map((f) => f.companies)));
   const read = sources.filter((s) => s.ok);
   const missing = sources.filter((s) => !s.ok);
   const unconnected = missing.every((s) => s.note === "not connected");
@@ -44,18 +48,23 @@ export function Shell({ path, view, title, children }: { path: Path; view: View;
       <div className="frame">
         <aside className="rail">
           <h2>Field</h2>
-          <ul>
-            <li><Link href={fields[0].href} scroll={false} aria-current={!field || undefined}><span>All fields</span></Link></li>
-            {a.fields.map((f, i) => (
-              <li key={f.name}>
-                <Link href={fields[i + 1].href} scroll={false} aria-current={f.name === field || undefined}>
-                  <span>{f.name}</span>
-                  <span className="num">{number(f.companies)}</span>
-                  <i style={{ width: `${(f.companies / most) * 100}%` }} />
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <Link className="group" href={to()} scroll={false} aria-current={!field || undefined}><span>All fields</span></Link>
+          {a.groups.map((g) => (
+            <div key={g.name}>
+              <Link className="group" href={to(g.name)} scroll={false} aria-current={g.name === field || undefined}><span>{g.name}</span><span className="num">{number(g.companies)}</span></Link>
+              <ul>
+                {g.fields.map((f) => (
+                  <li key={f.name}>
+                    <Link href={to(f.name)} scroll={false} aria-current={f.name === field || undefined}>
+                      <span>{f.name}</span>
+                      <span className="num">{number(f.companies)}</span>
+                      <i style={{ width: `${(f.companies / most) * 100}%` }} />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
           <p>Companies hiring freshers in each field. A company can appear in several.</p>
         </aside>
         <main id={mainId} tabIndex={-1}>
@@ -85,7 +94,7 @@ export function Shell({ path, view, title, children }: { path: Path; view: View;
             <h2>How this is counted</h2>
             <p>
               Each company counts once per role or skill, however many openings it posts. Roles are grouped from job titles, so
-              &ldquo;BDE&rdquo; and &ldquo;Business Development Associate&rdquo; are one role. Skills are the ones employers list. Internships and senior titles are left out.
+              &ldquo;BDE&rdquo; and &ldquo;Business Development Associate&rdquo; are one role. Skills are the ones employers list. Internships and senior titles are left out. Tech means software and IT, data and AI, and core engineering; everything else is non-tech.
               {a.comparedWith && <> Change is the difference in share of companies since {day(a.comparedWith)}, in percentage points. Grey changes are within normal week-to-week variation.</>}
             </p>
             <ul>

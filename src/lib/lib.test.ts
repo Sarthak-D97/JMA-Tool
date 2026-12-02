@@ -125,7 +125,7 @@ test("skill share ignores companies whose portal lists no skills", () => {
 
 test("filters by field and portal", () => {
   const a = analyse(report("2026-12-04", [job("A", "Accountant"), job("B", "Web Developer"), job("C", "Web Developer", [], { portal: "Naukri" })]), null, { field: "Software and IT", portal: "Naukri" });
-  assert.deepEqual([a.companies, a.fields.length, a.portals.length], [1, 1, 2]);
+  assert.deepEqual([a.companies, a.groups.length, a.portals.length], [1, 1, 2]);
 });
 
 test("the comparison week is at least five days older", () => {
@@ -135,6 +135,20 @@ test("the comparison week is at least five days older", () => {
 
 test("the email escapes portal text", () => {
   const r = report("2026-12-04", many(3, '<img src=x onerror=alert(1)> Planner', ['<script>alert(1)</script>']));
-  const { html } = reportEmail(analyse(r, null), r.date, r.sources, "https://site.test");
+  const { html } = reportEmail(analyse(r, null), [{ name: "Non-tech", analysis: analyse(r, null, { field: "Non-tech" }) }], r.date, r.sources, "https://site.test");
+  assert.ok(/planner/i.test(html)); // the role itself is still shown
   assert.ok(!html.includes("<img") && !html.includes("<script"));
+});
+
+test("tech and non-tech are ranked apart, in the report and in the email", () => {
+  const r = report("2026-12-04", [...many(30, "Telecaller", ["Cold Calling", "Excel"]), ...many(3, "Web Developer", ["HTML", "Excel"]), ...many(2, "Mechanical Engineer", ["SolidWorks"])]);
+  const all = analyse(r, null);
+  assert.deepEqual(all.groups.map((g) => [g.name, g.companies, g.fields.map((f) => f.name)]), [["Tech", 5, ["Software and IT", "Core engineering"]], ["Non-tech", 30, ["Sales"]]]);
+  const groups = all.groups.map((g) => ({ name: g.name, analysis: analyse(r, null, { field: g.name }) }));
+  assert.deepEqual(groups.map((g) => g.analysis.roles.map((x) => x.name)), [["Web developer", "Mechanical / design engineer"], ["Telecaller"]]);
+  assert.equal(groups[0].analysis.skills.find((s) => s.name === "Excel")!.share, 3 / 5); // out of tech companies only
+  const { text } = reportEmail(all, groups, r.date, r.sources, "https://site.test");
+  const [tech, nontech] = [text.slice(text.indexOf("TOP TECH ROLES"), text.indexOf("TOP NON-TECH ROLES")), text.slice(text.indexOf("TOP NON-TECH ROLES"))];
+  assert.ok(tech.includes("Web developer") && tech.includes("HTML") && !tech.includes("Telecaller"));
+  assert.ok(nontech.includes("Telecaller") && nontech.includes("Cold calling") && !nontech.includes("HTML"));
 });

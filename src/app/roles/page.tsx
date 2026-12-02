@@ -19,7 +19,7 @@ const SORTS: Record<string, (r: RoleStat) => number> = { companies: (r) => r.com
 async function Roles({ searchParams }: { searchParams: SearchParams }) {
   const view = await readView(searchParams);
   if (!view) return <NoReport />;
-  const { analysis: a, params, field, portal } = view;
+  const { analysis: a, params, field, mixed, portal } = view;
   const sort = params.sort && params.sort in SORTS ? params.sort : "companies";
   const common = a.roles.filter((r) => r.companies >= 3).sort((x, y) => SORTS[sort](y) - SORTS[sort](x));
   const rare = a.roles.filter((r) => r.companies < 3);
@@ -48,7 +48,7 @@ async function Roles({ searchParams }: { searchParams: SearchParams }) {
                 <tr key={r.name} data-open={r === open || undefined}>
                   <th scope="row">
                     <Link className="row" href={href("/roles", params, { role: r.name })} scroll={false} aria-current={r === open || undefined}>{r.name}</Link>
-                    {!field && <span>{r.field}</span>}
+                    {mixed && <span>{r.field}</span>}
                   </th>
                   <td className="right"><span className="meter"><Bar value={r.companies} max={max} />{number(r.companies)}</span></td>
                   {a.comparedWith && <td className="right"><Change value={r.change} /></td>}
@@ -70,7 +70,7 @@ async function Roles({ searchParams }: { searchParams: SearchParams }) {
           <Link className="back" href={href("/roles", params, { role: undefined })} scroll={false}>All roles</Link>
           <h2 id="open-role">{open.name}</h2>
           <dl>
-            <div><dt>Companies hiring</dt><dd>{number(open.companies)} <span>{percent(open.share)} of {field ? "this field" : "companies"}</span></dd></div>
+            <div><dt>Companies hiring</dt><dd>{number(open.companies)} <span>{percent(open.share)} of {field ?? "companies"}</span></dd></div>
             <div><dt>Typical pay</dt><dd>{pay(open.pay) ?? <span>Not listed often enough</span>}</dd></div>
             {a.comparedWith && <div><dt>Change in share</dt><dd><Change value={open.change} /></dd></div>}
           </dl>

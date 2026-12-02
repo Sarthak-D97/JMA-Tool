@@ -20,7 +20,7 @@ OWN-WORLD: White working ground. Petrol-ink top bar (#0b2b3a) owns the shell; a 
 
 STORY: The visitor sees what is hired most, narrows to their field, opens a role, reads its skill set and pay, and leaves able to name a course and its syllabus with a company count behind each skill.
 
-FIRST VIEWPORT: Top bar with name, three tabs, week picker. Left rail: 13 fields, each a filter with company count and bar. Main: one plain sentence with the week's totals, then two ranked tables side by side, roles (with pay) and job skills. The primary action is a row: every role or skill opens its detail.
+FIRST VIEWPORT: Top bar with name, three tabs, week picker. Left rail: 13 fields, each a filter with company count and bar. Main: one plain sentence with the week's totals, then ranked tables side by side, roles (with pay) and skills: one pair for tech, then one for non-tech. The primary action is a row: every role or skill opens its detail.
 
 FORM: Category standard played straight (analytics dashboard: top bar, facet rail, ranked tables, master and detail). Signature move: the skill map, a role by skill grid shaded by share of companies asking, so one skill that serves six roles is visible as a column. Seed: none, user-pinned.
 

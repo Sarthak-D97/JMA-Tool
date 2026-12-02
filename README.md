@@ -2,7 +2,7 @@
 
 Shows which job roles and skills employers in India want from freshers, and emails the report every Friday evening.
 
-- **Overview**: most hired roles, most wanted skills, what is rising, and a map of which skills serve which roles.
+- **Overview**: most hired roles and most wanted skills, ranked separately for tech and non-tech, what is rising, and a map of which skills serve which roles.
 - **Roles**: pay, skills to teach, cities and live openings for each role.
 - **Skills**: which roles ask for each skill.
 - Filter by field, portal and week.
@@ -60,6 +60,7 @@ Reports are saved to `data/`. `npm test` checks the parsing, grouping and rankin
 - **JSearch** is a sample: 12 cities, three searches each. It searches by city, not by job type, so our own keywords do not decide which roles look common.
 - **Change** compares share of companies with a report at least five days older, using only sources that worked both times. "Rising" means the gain is larger than the normal wobble for that many companies.
 - **Typical pay** is the median of the lowest and highest pay listed, one value per company.
+- **Tech** is software and IT, data and AI, and core engineering. Everything else is **non-tech**. To move a field, edit `TECH` in `src/lib/taxonomy.ts`.
 - Roles and skills are grouped by the rules in `src/lib/taxonomy.ts`. Reports store the original titles, so a better rule also improves past weeks.
 
 If a portal changes its pages or blocks the request, the run leaves that portal out and says so in the email and on the dashboard. If nothing can be read, you get an email saying the run failed.

@@ -18,6 +18,12 @@ export const FIELDS = [
 ] as const;
 export type Field = (typeof FIELDS)[number];
 
+// The report's two categories. Move a field by editing TECH.
+export const GROUPS = ["Tech", "Non-tech"] as const;
+export type Group = (typeof GROUPS)[number];
+const TECH: Field[] = ["Software and IT", "Data and AI", "Core engineering"];
+export const groupOf = (field: Field): Group => (TECH.includes(field) ? "Tech" : "Non-tech");
+
 const ROLES: [string, Field, RegExp][] = [
   // Titles that contain a misleading general word
   ["Data annotator", "Data and AI", /annotat|data label|rlhf|ai train(er|ing)|search engine evaluat|conversation record|data contributor|egocentric|ai data (special|outreach)/],

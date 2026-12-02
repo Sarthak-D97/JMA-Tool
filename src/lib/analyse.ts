@@ -1,5 +1,5 @@
 import { companyKey, type Job, type Report, type SourceId } from "./collect.ts";
-import { cityOf, roleOf, skillKind, skillOf, type Field, type SkillKind } from "./taxonomy.ts";
+import { cityOf, groupOf, GROUPS, roleOf, skillKind, skillOf, type Field, type SkillKind } from "./taxonomy.ts";
 
 // Everything counts companies, not adverts: one employer posting the same job 35 times is one vote.
 
@@ -21,11 +21,11 @@ export type RoleStat = Share & {
 export type SkillStat = Share & { kind: SkillKind; change: Change; roles: Share[]; examples: Example[] };
 // Which skills serve which roles: one cell is the share of a role's companies that ask for the skill.
 export type SkillMap = { skills: string[]; rows: { role: string; field: Field; companies: number; listing: number; cells: Omit<Share, "name">[] }[] };
-export type Filter = { field?: string; portal?: string };
+export type Filter = { field?: string; portal?: string }; // field may also be a group: "Tech" or "Non-tech"
 export type Analysis = {
   listings: number;
   companies: number;
-  fields: Share[];
+  groups: (Share & { fields: Share[] })[];
   portals: { name: string; listings: number }[];
   roles: RoleStat[];
   skills: SkillStat[];
@@ -66,7 +66,7 @@ const median = (values: number[]) => values.sort((a, b) => a - b)[Math.floor(val
 
 export function analyse(report: Report, previous: Report | null, filter: Filter = {}): Analysis {
   const all = rowsOf(report.jobs).filter((r) => !filter.portal || r.job.portal === filter.portal);
-  const inField = (r: Row) => !filter.field || r.field === filter.field;
+  const inField = (r: Row) => !filter.field || r.field === filter.field || groupOf(r.field) === filter.field;
   const rows = all.filter(inField);
   const total = countCompanies(rows);
 
@@ -121,10 +121,17 @@ export function analyse(report: Report, previous: Report | null, filter: Filter 
     examples: examplesOf(rolesBySkill.get(s.name)!, s.name),
   }));
 
-  // One field: its top roles. All fields: the leading role of each, or sales would fill every row.
-  const fields = shares(tally(all, (r) => [r.field]), countCompanies(all)).sort((a, b) => +(a.name === "Other") - +(b.name === "Other"));
+  const everyone = countCompanies(all);
+  const groups = GROUPS.flatMap((name) => {
+    const mine = all.filter((r) => groupOf(r.field) === name);
+    const companies = countCompanies(mine);
+    const fields = shares(tally(mine, (r) => [r.field]), everyone).sort((a, b) => +(a.name === "Other") - +(b.name === "Other"));
+    return companies ? [{ name, companies, share: companies / everyone, fields }] : [];
+  });
+
+  // One field or group: its top roles. Everything: the leading role of each field, or sales would fill every row.
   const solid = roles.filter((r) => r.companies >= 5);
-  const mapRoles = filter.field ? solid.slice(0, 8) : fields.flatMap((f) => solid.find((r) => r.field === f.name && f.name !== "Other") ?? []);
+  const mapRoles = filter.field ? solid.slice(0, 8) : groups.flatMap((g) => g.fields).flatMap((f) => solid.find((r) => r.field === f.name && f.name !== "Other") ?? []);
   const asked = mapRoles.map((r) => new Map(shares(tally(byRole.get(r.name)!, (x) => x.skills), r.listing || 1).map((s) => [s.name, s])));
   const reach = (name: string) => asked.reduce((sum, m) => { const c = m.get(name); return c && c.companies > 1 ? sum + +(c.share >= 0.1) + c.share / 100 : sum; }, 0);
   const mapSkills = [...new Set(asked.flatMap((m) => [...m.keys()]))].filter((n) => skillKind(n) === "job").sort((a, b) => reach(b) - reach(a)).slice(0, 10);
@@ -133,7 +140,7 @@ export function analyse(report: Report, previous: Report | null, filter: Filter 
     map: { skills: mapSkills, rows: mapRoles.map((r, i) => ({ role: r.name, field: r.field, companies: r.companies, listing: r.listing, cells: mapSkills.map((s) => ({ share: asked[i].get(s)?.share ?? 0, companies: asked[i].get(s)?.companies ?? 0 })) })) },
     listings: rows.length,
     companies: total,
-    fields,
+    groups,
     portals: [...Map.groupBy(report.jobs, (j) => j.portal)].map(([name, jobs]) => ({ name, listings: jobs.length })).sort((a, b) => b.listings - a.listings),
     roles,
     skills,
