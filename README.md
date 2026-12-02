@@ -19,7 +19,7 @@ Shows which job roles and skills employers in India want from freshers, and emai
    | `REPORT_TO` | Who gets the report. Separate several addresses with commas |
    | `SMTP_URL` | Your mail account, see below |
    | `REPORT_FROM` | Sender address. Needed for Resend, optional for Gmail |
-   | `JSEARCH_API_KEY` | Optional. Adds LinkedIn, Naukri and other portals |
+   | `JSEARCH_API_KEY` | Optional. Adds LinkedIn, Shine, Jooble and other portals |
 
 4. Redeploy so the variables take effect, then build the first report. It takes one to two minutes:
 
@@ -38,9 +38,9 @@ After that it runs by itself every Friday at 5:30 pm India time (`vercel.json`, 
 
 To email the latest saved report again without collecting new data, add `?resend=1` to the address above.
 
-### LinkedIn, Naukri and others
+### LinkedIn and other portals
 
-Get a free key at https://app.openwebninja.com/api/jsearch and add it as `JSEARCH_API_KEY`. It reads Google's job index, so Google decides which portals appear. One run uses 36 of the free plan's 200 requests a month, so five Fridays fit with 20 to spare. Manual runs use the same allowance.
+Get a free key at https://app.openwebninja.com/api/jsearch and add it as `JSEARCH_API_KEY`. It reads Google's job index, so Google decides which portals appear. **Naukri is not in that index**, so this does not add Naukri. One run uses 24 of the free plan's 200 requests a month, so five Fridays fit with 80 to spare. Manual runs use the same allowance.
 
 ## Run it locally
 
@@ -57,7 +57,7 @@ Reports are saved to `data/`. `npm test` checks the parsing, grouping and rankin
 
 - **Companies, not adverts.** A company counts once per role or skill, however many openings it posts.
 - **Internshala** is read in full: every live listing marked "No experience required". Internships and senior titles are left out.
-- **JSearch** is a sample: 12 cities, three searches each. It searches by city, not by job type, so our own keywords do not decide which roles look common.
+- **JSearch** is a sample: 12 cities, two searches each ("fresher jobs" and LinkedIn's "trainee jobs"). It searches by city, not by job type, so our own keywords do not decide which roles look common. An advert counts only if it invites freshers.
 - **Change** compares share of companies with a report at least five days older, using only sources that worked both times. "Rising" means the gain is larger than the normal wobble for that many companies.
 - **Typical pay** is the median of the lowest and highest pay listed, one value per company.
 - **Tech** is software and IT, data and AI, and core engineering. Everything else is **non-tech**. To move a field, edit `TECH` in `src/lib/taxonomy.ts`.

@@ -223,12 +223,15 @@ export const cityOf = (raw: string) => {
 };
 
 // Words that are skills as a tag but noise inside a sentence ("work with the sales team").
-const TOO_GENERAL = /^(sales|marketing|operations|management|finance|strategy|teaching|branding|investing|accounting|research|automation|consulting|c \/ c\+\+|word|data entry)$/i;
+const TOO_GENERAL = /^(sales|marketing|operations|management|finance|human resources|recruitment|customer support|strategy|teaching|branding|investing|accounting|research|automation|consulting|c \/ c\+\+|word|data entry)$/i;
+
+// Product names that are also everyday words count only as names: "MS Excel", not "you will excel" or "Excel in your career".
+const EVERYDAY = /^(excel|react|tally|node|illustrator|canva|git|revit|express)$/;
 
 export function textSkills(text: string, vocabulary: string[]): string[] {
   const names = new Set([...vocabulary, ...Object.keys(ALIASES)].filter((n) => !TOO_GENERAL.test(n)));
   const haystack = ` ${text.toLowerCase().replace(/[^\p{L}\p{N}+#./&-]+/gu, " ").replace(/[.]+(\s|$)/g, " ")} `;
   return [...names].filter((name) =>
-    [name.toLowerCase(), ...(ALIASES[name] ?? [])].some((form) => form.length > 1 && haystack.includes(` ${form.replace(/[^\p{L}\p{N}+#./&-]+/gu, " ").trim()} `)),
+    [name.toLowerCase(), ...(ALIASES[name] ?? [])].some((form) => EVERYDAY.test(form) ? new RegExp(`\\b${form[0].toUpperCase()}${form.slice(1)}\\b(?! (in|at|as|to|your)\\b)`).test(text) : form.length > 1 && haystack.includes(` ${form.replace(/[^\p{L}\p{N}+#./&-]+/gu, " ").trim()} `)),
   );
 }

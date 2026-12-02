@@ -32,8 +32,8 @@ Counts companies, not adverts. One company posting the same job 35 times counts 
 - Covers all job fields, with a filter per field and per portal.
 - Roles and skills are shown in two categories, tech and non-tech, in the dashboard and the email (the user asked for this). Which fields count as tech was not specified; software and IT, data and AI, and core engineering were chosen.
 - Internshala: every live fresher listing, read from its public listing pages. Works without an account. Internshala's robots.txt allows these pages; its terms restrict data mining.
-- LinkedIn, Naukri and other portals: through JSearch (Google Jobs). Needs the user's own API key. Which portals appear is decided by Google, so Naukri coverage is not confirmed.
-- JSearch is a sample by city and portal, not a full count. The free plan allows 200 requests a month; one run uses 36.
+- LinkedIn, Shine, Jooble and other portals: through JSearch (Google Jobs), with the user's own API key. Google decides which portals appear. Tested on 2 December 2026: Naukri is not in that index.
+- JSearch is a sample by city and portal, not a full count. The free plan allows 200 requests a month; one run uses 24.
 - "Change" compares share of companies with the previous report, using only sources present in both weeks. The first report has no change figures.
 
 ## Brand Commitments

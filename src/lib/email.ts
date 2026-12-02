@@ -1,7 +1,7 @@
 import nodemailer from "nodemailer";
 import { rising, type Analysis, type RoleStat } from "./analyse.ts";
 import type { SourceResult } from "./collect.ts";
-import { and, day, number, pay, percent, points, SOURCE_NAME } from "./format.ts";
+import { and, coverage, day, number, pay, percent, points, SOURCE_NAME } from "./format.ts";
 
 // Titles come from job portals, so nothing reaches the HTML unescaped.
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -17,8 +17,7 @@ const table = (rows: string) => `<table role="presentation" width="100%" cellpad
 export function reportEmail(a: Analysis, groups: { name: string; analysis: Analysis }[], date: string, sources: SourceResult[], site: string): { subject: string; html: string; text: string } {
   const teach = (r: RoleStat) => r.skills.slice(0, 6).map((s) => s.name).join(", ");
   const broken = sources.filter((s) => !s.ok && s.note !== "not connected");
-  const read = and(sources.filter((s) => s.ok).map((s) => SOURCE_NAME[s.id]));
-  const unconnected = sources.filter((s) => s.note === "not connected").map((s) => `${SOURCE_NAME[s.id]} are not connected yet, so this is not the whole market.`).join(" ");
+  const { on, gap } = coverage(a.portals);
   const sections = groups.filter((g) => g.analysis.roles.length).map(({ name, analysis: g }) => {
     const job = g.skills.filter((s) => s.kind === "job");
     return { name, g, roles: g.roles.slice(0, 10), skills: job.slice(0, 10), up: [...rising(g.roles, 3), ...rising(job, 3)].sort((x, y) => y.change.by - x.change.by) };
@@ -36,7 +35,7 @@ export function reportEmail(a: Analysis, groups: { name: string; analysis: Analy
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:24px 16px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px"><tr><td align="left">
 <h1 style="margin:0 0 8px;font-size:24px;line-height:30px">Fresher job market, ${day(date, true)}</h1>
-<p style="margin:0;font-size:15px;line-height:23px">${number(a.companies)} companies are hiring freshers for ${number(a.listings)} openings on ${esc(read)}. ${esc(unconnected)}</p>
+<p style="margin:0;font-size:15px;line-height:23px">${number(a.companies)} companies are hiring freshers for ${number(a.listings)} openings on ${esc(on)}. ${gap}</p>
 <p style="margin:10px 0 0;font-size:15px;line-height:23px">The most hired roles are <strong>${esc(leaders)}</strong>.</p>
 ${broken.length ? `<p style="margin:16px 0 0;padding:12px;background:#fdf3d9;font-size:14px;line-height:20px">${esc(broken.map((s) => `${SOURCE_NAME[s.id]} could not be read this week (${s.note}).`).join(" "))} This report leaves it out.</p>` : ""}
 ${sections.map(({ name, g, roles, skills, up }) => `
@@ -52,7 +51,7 @@ ${small(`Tech means software and IT, data and AI, and core engineering; everythi
 
   const text = [
     `Fresher job market, ${day(date, true)}`,
-    `${number(a.companies)} companies, ${number(a.listings)} openings on ${read}. ${unconnected}`,
+    `${number(a.companies)} companies, ${number(a.listings)} openings on ${on}. ${gap}`,
     ...broken.map((s) => `Not read this week: ${SOURCE_NAME[s.id]} (${s.note})`),
     ...sections.flatMap(({ name, roles, skills }) => [
       "",

@@ -51,7 +51,8 @@ function daysAgo(text: string): number | null {
 }
 
 // "Lead generation executive" is a junior title.
-const SENIOR = /\b(senior|sr|lead(?! gen)|head|principal|director|vp|staff|manager i+)\b/i;
+const SENIOR = /\b(senior|sr|lead(?! gen)|head|principal|director|[ad]?gm|a?vp|staff|manager i+)\b/i;
+const FRESHER = /fresher|entry[- ]level|trainee|apprentice|fresh graduate|recent graduate|campus|no (prior |previous )?(work )?experience|\b0\s*(-|\u2013|to)\s*[12]\s*(yrs?|years?)/i;
 
 export function parseInternshala(html: string): { ids: string[]; jobs: Job[]; total: number; last: boolean } {
   const cards = html.split('id="individual_internship_').slice(1);
@@ -101,9 +102,10 @@ async function internshala(): Promise<Job[]> {
 }
 
 // Searching by city, not by job field, lets the portals decide which roles are common.
-// shortcut: 12 cities x 3 searches = 36 requests a run, sized for the free plan's 200 a month; add pages when on a paid plan.
+// shortcut: 12 cities x 2 searches = 24 requests a run, sized for the free plan's 200 a month; add pages when on a paid plan.
+// LinkedIn rarely writes "fresher" but does write "trainee". Naukri is not in Google's job index, so no search returns it.
 const CITIES = ["Bengaluru", "Mumbai", "Delhi", "Gurugram", "Noida", "Hyderabad", "Pune", "Chennai", "Kolkata", "Ahmedabad", "Jaipur", "Indore"];
-const VIA = [" via linkedin", " via naukri", ""];
+const SEARCHES = CITIES.flatMap((city) => [`fresher jobs in ${city}`, `trainee jobs in ${city} via linkedin`]);
 
 type JSearchJob = {
   job_id: string;
@@ -127,10 +129,13 @@ type JSearchJob = {
 };
 
 export function isFresher(j: JSearchJob): boolean {
-  if (SENIOR.test(j.job_title)) return false;
+  // Internships are left out everywhere, as they are on Internshala.
+  if (SENIOR.test(j.job_title) || /\bintern(ship)?s?\b/i.test(j.job_title)) return false;
   if (j.required_experience_years != null) return j.required_experience_years <= 1;
   if (j.seniority_level && /mid|senior|lead|director|exec/i.test(j.seniority_level)) return false;
-  const text = [...(j.job_highlights?.Qualifications ?? []), j.job_description ?? ""].join("\n");
+  const text = [j.job_title, ...(j.job_highlights?.Qualifications ?? []), j.job_description ?? ""].join("\n");
+  // Google mixes in jobs that say nothing about experience, so the advert itself has to invite freshers.
+  if (!FRESHER.test(text) && !/\bjunior\b/i.test(j.job_title)) return false;
   const years = [...text.matchAll(/(\d+)\s*\+?\s*(?:(?:-|–|to)\s*\d+)?\s*\+?\s*(?:years?|yrs?)[^.\n]{0,40}experience/gi)].map((m) => +m[1]);
   return !years.length || Math.min(...years) <= 1;
 }
@@ -153,14 +158,14 @@ export function fromJSearch(j: JSearchJob, vocabulary: string[], now = Date.now(
 }
 
 async function jsearch(key: string, vocabulary: string[]): Promise<Job[]> {
-  const queries = CITIES.flatMap((city) => VIA.map((via) => `fresher jobs in ${city}${via}`));
+  const queries = [...SEARCHES];
   const found = new Map<string, JSearchJob>();
   let failed = 0;
   let reason = "";
   const lane = async () => {
     for (let query = queries.shift(); query; query = queries.shift()) {
       try {
-        const params = new URLSearchParams({ query, country: "in", language: "en", date_posted: "month", job_requirements: "no_experience" });
+        const params = new URLSearchParams({ query, country: "in", date_posted: "month" });
         const { data } = await (await get(`https://api.openwebninja.com/jsearch/search-v2?${params}`, { "x-api-key": key })).json();
         for (const job of data.jobs as JSearchJob[]) found.set(job.job_id, job);
       } catch (e) {
@@ -170,7 +175,7 @@ async function jsearch(key: string, vocabulary: string[]): Promise<Job[]> {
     }
   };
   await Promise.all([lane(), lane(), lane(), lane()]);
-  if (failed > 7) throw new Error(`${failed} of 36 searches failed, last error: ${reason}`);
+  if (failed > SEARCHES.length / 4) throw new Error(`${failed} of ${SEARCHES.length} searches failed, last error: ${reason}`);
   return [...found.values()].filter(isFresher).map((j) => fromJSearch(j, vocabulary));
 }
 
@@ -199,8 +204,11 @@ export async function collect(): Promise<Report> {
   // The same advert on two portals is one listing; Internshala's copy is kept because it tags skills.
   const sameJob = (j: Job) => `${companyKey(j.company)}|${j.title.toLowerCase()}`;
   const seen = new Set(first.jobs.map(sameJob));
-  const jobs = [...first.jobs, ...second.jobs.filter((j) => !seen.has(sameJob(j)) && seen.add(sameJob(j)))]
-    .filter((j) => /^https?:\/\//.test(j.url)); // links are shown on the dashboard, so only web links get through
+  const web = (j: Job) => /^https?:\/\//.test(j.url); // links are shown on the dashboard, so only web links get through
+  // Google also lists Internshala's jobs. We already read all of those, under slightly different titles.
+  const extra = second.jobs.filter((j) => web(j) && !(first.result.ok && j.portal === "Internshala") && !seen.has(sameJob(j)) && seen.add(sameJob(j)));
+  const jobs = [...first.jobs.filter(web), ...extra];
+  if (second.result.ok) second.result.jobs = extra.length;
   if (!jobs.length) throw new Error(`No listings collected. ${[first, second].map((s) => `${s.result.id}: ${s.result.note}`).join("; ")}`);
 
   const now = new Date();

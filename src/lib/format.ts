@@ -16,4 +16,15 @@ export const age = (days: number | null) => (days === null ? "" : days === 0 ? "
 
 export const and = (words: string[]) => (words.length < 2 ? words.join("") : `${words.slice(0, -1).join(", ")} and ${words.at(-1)}`);
 
-export const SOURCE_NAME = { internshala: "Internshala", jsearch: "LinkedIn, Naukri and others" } as const;
+export const SOURCE_NAME = { internshala: "Internshala", jsearch: "Google Jobs" } as const;
+
+// Names the portals that really have openings in the report, and the big ones that do not.
+export function coverage(portals: { name: string }[]): { on: string; gap: string } {
+  const names = portals.map((p) => p.name);
+  const rest = names.length - 3;
+  const missing = ["LinkedIn", "Naukri"].filter((n) => !names.includes(n));
+  return {
+    on: and(rest > 1 ? [...names.slice(0, 3), `${rest} other portals`] : names),
+    gap: missing.length ? `${and(missing)} ${missing.length > 1 ? "are" : "is"} not included, so this is not the whole market.` : "",
+  };
+}

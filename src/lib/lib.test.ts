@@ -4,6 +4,7 @@ import { test } from "node:test";
 import { analyse, rising } from "./analyse.ts";
 import { collect, companyKey, fromJSearch, isFresher, parseInternshala, type Job, type Report } from "./collect.ts";
 import { reportEmail } from "./email.ts";
+import { coverage } from "./format.ts";
 import { previousDate } from "./store.ts";
 import { roleOf, skillKind, skillOf, textSkills } from "./taxonomy.ts";
 
@@ -56,6 +57,11 @@ test("keeps only fresher jobs from JSearch and maps them without the undocumente
   assert.equal(isFresher({ ...raw, job_title: "Lead Generation Executive" }), true);
   assert.equal(isFresher({ ...raw, job_highlights: { Qualifications: ["3+ years of experience"] } }), false);
   assert.equal(isFresher({ ...raw, required_experience_years: 4 }), false);
+  // Real LinkedIn results: nothing in these invites a fresher.
+  assert.equal(isFresher({ ...raw, job_title: "RM & AGM/DGM \u2013 Residential Sales", job_highlights: null }), false);
+  assert.equal(isFresher({ ...raw, job_title: "Dance Instructor", job_highlights: null }), false);
+  assert.equal(isFresher({ ...raw, job_title: "Customer Support- Internship (Fresher)" }), false);
+  assert.equal(isFresher({ ...raw, job_title: "IT Trainee, Industrial Solutions", job_highlights: null, job_description: "Over 65+ years of heritage" }), true);
   const mapped = fromJSearch(raw, []);
   assert.deepEqual([mapped.portal, mapped.pay, mapped.skills.sort(), mapped.source], ["Naukri", [300000, 360000], ["Excel", "SQL"], "jsearch"]);
 });
@@ -64,19 +70,19 @@ test("a blocked portal is left out and named; if every portal fails the run stop
   process.env.JSEARCH_API_KEY = "test";
   t.after(() => delete process.env.JSEARCH_API_KEY);
   const asked: URL[] = [];
-  const listing = { job_id: "1", job_title: "Data Analyst", employer_name: "Acme", job_publisher: "LinkedIn", job_apply_link: "https://linkedin.test/1", job_description: "SQL and Excel" };
-  const jobs = [listing, { ...listing, job_id: "2", job_publisher: "Naukri.com" }, { ...listing, job_id: "3", job_title: "Accountant", job_apply_link: "javascript:alert(1)" }];
+  const listing = { job_id: "1", job_title: "Data Analyst", employer_name: "Acme", job_publisher: "LinkedIn", job_apply_link: "https://linkedin.test/1", job_description: "Freshers welcome. Excel in your career! Needs SQL and MS Excel. Contact HR." };
+  const jobs = [{ ...listing, job_id: "0", job_publisher: "Internshala", job_title: "Data Analyst at Acme" }, listing, { ...listing, job_id: "2", job_publisher: "Naukri.com" }, { ...listing, job_id: "3", job_title: "Accountant", job_apply_link: "javascript:alert(1)" }];
   t.mock.method(globalThis, "fetch", async (url: string) => {
     if (url.includes("internshala")) return new Response("blocked", { status: 403 });
     asked.push(new URL(url));
     return Response.json({ status: "OK", data: { jobs, cursor: null } });
   });
   const r = await collect();
-  assert.deepEqual(r.sources, [{ id: "internshala", ok: false, jobs: 0, note: "HTTP 403" }, { id: "jsearch", ok: true, jobs: 3, note: "" }]);
+  assert.deepEqual(r.sources, [{ id: "internshala", ok: false, jobs: 0, note: "HTTP 403" }, { id: "jsearch", ok: true, jobs: 2, note: "" }]);
   // The same advert on LinkedIn and Naukri is one listing, and an unsafe link is dropped.
-  assert.deepEqual(r.jobs.map((j) => [j.portal, j.title, j.skills]), [["LinkedIn", "Data Analyst", ["Excel", "SQL"]]]);
-  assert.equal(asked.length, 36); // the free plan's allowance depends on this
-  assert.equal(new Set(asked.map((u) => u.searchParams.get("query"))).size, 36);
+  assert.deepEqual(r.jobs.map((j) => [j.portal, j.title, j.skills]), [["Internshala", "Data Analyst at Acme", ["Excel", "SQL"]], ["LinkedIn", "Data Analyst", ["Excel", "SQL"]]]);
+  assert.equal(asked.length, 24); // the free plan's allowance depends on this
+  assert.equal(new Set(asked.map((u) => u.searchParams.get("query"))).size, 24);
   assert.equal(asked[0].searchParams.get("country"), "in");
 
   t.mock.method(globalThis, "fetch", async () => new Response("no", { status: 403 }));
@@ -116,6 +122,18 @@ test("rising means more than week-to-week wobble", () => {
 test("example openings show each company's newest listing, clearest titles first", () => {
   const a = analyse(report("2026-12-04", [job("A", "Data Analyst", [], { days: 0 }), job("A", "Data Analyst", [], { days: 21 }), job("B", "Data Analyst", [], { days: 3 }), job("C", "Power BI Trainee", [], { days: 0 })]), null);
   assert.deepEqual(a.roles[0].examples.map((e) => [e.company, e.days]), [["A", 0], ["B", 3], ["C", 0]]);
+});
+
+test("the report names the portals it has, and the big ones it lacks", () => {
+  const p = (...names: string[]) => coverage(names.map((name) => ({ name })));
+  assert.deepEqual(p("Internshala"), { on: "Internshala", gap: "LinkedIn and Naukri are not included, so this is not the whole market." });
+  assert.deepEqual(p("Internshala", "LinkedIn", "Shine", "Jooble", "Apna"), { on: "Internshala, LinkedIn, Shine and 2 other portals", gap: "Naukri is not included, so this is not the whole market." });
+  assert.equal(p("LinkedIn", "Naukri").gap, "");
+});
+
+test("everyday words are not skills", () => {
+  assert.deepEqual(textSkills("You will excel here, react quickly, contact HR, run the recruitment process.", []), []);
+  assert.deepEqual(textSkills("Know Excel, React and Node.", []).sort(), ["Excel", "Node.js", "React"]);
 });
 
 test("skill share ignores companies whose portal lists no skills", () => {

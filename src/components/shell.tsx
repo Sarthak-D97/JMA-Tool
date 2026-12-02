@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { and, day, number, SOURCE_NAME } from "@/lib/format.ts";
+import { and, coverage, day, number, SOURCE_NAME } from "@/lib/format.ts";
 import { href, type View } from "@/lib/view.ts";
 import { Picker } from "./picker.tsx";
 
@@ -26,9 +26,8 @@ export function Shell({ path, view, title, children }: { path: Path; view: View;
   ])];
   const portals = [{ label: "All portals", href: href(path, filter, { portal: undefined }) }, ...a.portals.map((p) => ({ label: `${p.name} (${number(p.listings)})`, href: href(path, filter, { portal: p.name }) }))];
   const most = Math.max(1, ...a.groups.flatMap((g) => g.fields.map((f) => f.companies)));
-  const read = sources.filter((s) => s.ok);
-  const missing = sources.filter((s) => !s.ok);
-  const unconnected = missing.every((s) => s.note === "not connected");
+  const { on, gap } = coverage(a.portals);
+  const broken = sources.filter((s) => !s.ok && s.note !== "not connected");
 
   // Next keeps visited pages in the document, hidden, so ids must differ between pages.
   const mainId = `main-${TABS[path].toLowerCase()}`;
@@ -73,9 +72,10 @@ export function Shell({ path, view, title, children }: { path: Path; view: View;
               <h1>{title}</h1>
               <p className="lead">
                 {a.companies
-                  ? <>{number(a.companies)} {a.companies === 1 ? "company is" : "companies are"} hiring freshers for {number(a.listings)} {a.listings === 1 ? "opening" : "openings"}{field ? ` in ${field}` : ""} on {portal ?? and(read.map((s) => SOURCE_NAME[s.id]))}, {day(date, true)}.</>
+                  ? <>{number(a.companies)} {a.companies === 1 ? "company is" : "companies are"} hiring freshers for {number(a.listings)} {a.listings === 1 ? "opening" : "openings"}{field ? ` in ${field}` : ""} on {portal ?? on}, {day(date, true)}.</>
                   : <>Report of {day(date, true)}.</>}
-                {!portal && missing.length > 0 && <> {and(missing.map((s) => SOURCE_NAME[s.id]))} {unconnected ? "are not connected yet" : "could not be read this time"}, so this is not the whole market.</>}
+                {broken.length > 0 && <> {and(broken.map((s) => SOURCE_NAME[s.id]))} could not be read this time.</>}
+                {!portal && gap && <> {gap}</>}
               </p>
             </div>
             <div className="pickers">
